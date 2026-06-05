@@ -4,15 +4,16 @@ Este documento detalha todas as modificações e melhorias planejadas para a pla
 
 ---
 
-## 🛰️ 1. Otimização do Menu Lateral (Sidebar)
-*   **O que é a alteração:** Agrupamento de abas soltas e simplificação da navegação principal no front-end para evitar a poluição visual.
+## 🛰️ 1. Otimização do Menu Lateral (Sidebar) com Submenus (Accordion)
+*   **O que é a alteração:** Agrupamento das 11 abas soltas atuais (Dashboard, Meu Curso, etc.) em **submenus expansíveis por clique (Dropdown Accordion)**, reduzindo o menu a 5 seções principais de forma limpa, conforme a imagem de referência e sem incluir as abas temporárias de Flo Fit e Mentorias ao Vivo por enquanto.
 *   **Detalhes / Especificações:**
-    *   Substituir a grade de opções desordenadas (ex: Arena, Duelos, Configurações separadas) por **4 nichos principais** estruturados:
-        1.  **Estudo Ativo:** Pomodoro, ciclo de estudos e gerenciamento de tarefas.
-        2.  **Flo Fit / Saúde:** Área de treino, rotina física e acompanhamento.
-        3.  **Aulas Gravadas:** Seção com minicursos e materiais de foco.
-        4.  **Mentorias ao Vivo:** Encontros privados com o time.
-    *   Design moderno: Estilo dark (preto profundo/nebulosa), cantos arredondados, bordas de vidro translúcido (*Glassmorphism*) e destaques neon.
+    *   Reorganizar e aninhar os itens do menu da seguinte forma:
+        1.  **Dashboard** (Link direto no topo, com indicador de ponto verde neon ativo).
+        2.  **Estudo Ativo** (Submenu contendo: *Meu Curso*, *Flashcards SRS*, *Biblioteca* e *Pomodoro*).
+        3.  **Inteligência AI** (Submenu contendo: *Laboratório AI* e *Redator IA*).
+        4.  **Arena & Ranking** (Submenu contendo: *Arena de Duelos* e *Ranking*).
+        5.  **Ajustes & Agenda** (Submenu contendo: *Agenda* e *Perfil*).
+    *   Design: Manter a paleta Dark Space do app, com transição de altura suave (`max-height` via CSS) e rotação de 180° na seta indicadora (*caret*) ao expandir/recolher os submenus.
 
 ---
 

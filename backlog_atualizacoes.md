@@ -1,15 +1,11 @@
 # 📂 Backlog de Atualizações Técnicas: App UniFlow
 
-Este documento contém a estruturação lógica e os **blocos de código prontos para implementação** das atualizações solicitadas para o aplicativo UniFlow (organização de menu, triagem de bioimpedância e fluxo de checkout).
+Este documento contém a estruturação lógica e os **blocos de código prontos para implementação** das atualizações solicitadas para o aplicativo UniFlow (organização de menu, triagem de bioimpedância e fluxo de ## 🛠️ 1. Reestruturação do Menu Lateral (Sidebar) com Submenus
+O menu lateral foi otimizado para agrupar todos os recursos do aplicativo em **submenus expansíveis (Dropdown Accordion)**. Isso reduz o menu de 11 abas soltas para apenas 5 seções organizadas, mantendo o visual limpo e premium.
 
----
-
-## 🛠️ 1. Reestruturação do Menu Lateral (Sidebar)
-O menu lateral deve agrupar as antigas abas (Arena, Duelos, etc.) em **4 nichos principais** para reduzir a poluição visual e focar na usabilidade.
-
-### Código HTML Sugerido para a Estrutura do Menu:
+### Código HTML da Sidebar Otimizada:
 ```html
-<!-- Nova Sidebar Simplificada UniFlow -->
+<!-- Nova Sidebar Otimizada com Submenus (Dropdown Accordion) -->
 <aside class="uniflow-sidebar">
     <div class="sidebar-brand">
         <div class="logo-icon">U</div>
@@ -17,49 +13,109 @@ O menu lateral deve agrupar as antigas abas (Arena, Duelos, etc.) em **4 nichos 
     </div>
     
     <nav class="sidebar-menu">
-        <!-- Grupo 1: Estudos -->
-        <div class="menu-group">
-            <span class="group-title">Foco & Produtividade</span>
-            <a href="#estudo-ativo" class="menu-item active" onclick="navigate('estudo-ativo')">
-                <i class="ph ph-brain"></i>
-                <span>Estudo Ativo</span>
-            </a>
-            <a href="#cronometro" class="menu-item" onclick="navigate('cronometro')">
-                <i class="ph ph-timer"></i>
-                <span>Ciclos Pomodoro</span>
-            </a>
+        <!-- Item Direto: Dashboard -->
+        <a href="#dashboard" class="menu-item active" onclick="navigate('dashboard')">
+            <i class="ph ph-squares-four"></i>
+            <span>Dashboard</span>
+            <span class="active-dot"></span>
         </div>
 
-        <!-- Grupo 2: Saúde e Shape -->
-        <div class="menu-group">
-            <span class="group-title">Corpo & Performance</span>
-            <a href="#flo-fit" class="menu-item" onclick="navigate('flo-fit')">
-                <i class="ph ph-barbell"></i>
-                <span>Flo Fit (Treinos)</span>
-            </a>
-            <a href="#triagem-bio" class="menu-item" onclick="navigate('triagem-bio')">
-                <i class="ph ph-heart-beat"></i>
-                <span>Triagem & Bioimpedância</span>
-            </a>
+        <!-- Grupo 1: Estudo Ativo -->
+        <div class="menu-dropdown">
+            <button class="dropdown-trigger" onclick="toggleDropdown(this)">
+                <div class="trigger-left">
+                    <i class="ph ph-brain"></i>
+                    <span>Estudo Ativo</span>
+                </div>
+                <i class="ph ph-caret-down caret-icon"></i>
+            </button>
+            <div class="dropdown-content">
+                <a href="#meu-curso" class="submenu-item" onclick="navigate('meu-curso')">
+                    <i class="ph ph-book-open"></i>
+                    <span>Meu Curso</span>
+                </a>
+                <a href="#flashcards" class="submenu-item" onclick="navigate('flashcards')">
+                    <i class="ph ph-cards"></i>
+                    <span>Flashcards SRS</span>
+                </a>
+                <a href="#biblioteca" class="submenu-item" onclick="navigate('biblioteca')">
+                    <i class="ph ph-folder-open"></i>
+                    <span>Biblioteca</span>
+                </a>
+                <a href="#pomodoro" class="submenu-item" onclick="navigate('pomodoro')">
+                    <i class="ph ph-timer"></i>
+                    <span>Pomodoro</span>
+                </a>
+            </div>
         </div>
 
-        <!-- Grupo 3: Aulas & Mentoria -->
-        <div class="menu-group">
-            <span class="group-title">Aprendizado</span>
-            <a href="#aulas" class="menu-item" onclick="navigate('aulas')">
-                <i class="ph ph-play-circle"></i>
-                <span>Aulas Gravadas</span>
-            </a>
-            <a href="#mentorias" class="menu-item" onclick="navigate('mentorias')">
-                <i class="ph ph-users-three"></i>
-                <span>Mentorias ao Vivo</span>
-            </a>
+        <!-- Grupo 2: Inteligência Artificial -->
+        <div class="menu-dropdown">
+            <button class="dropdown-trigger" onclick="toggleDropdown(this)">
+                <div class="trigger-left">
+                    <i class="ph ph-cpu"></i>
+                    <span>Inteligência AI</span>
+                </div>
+                <i class="ph ph-caret-down caret-icon"></i>
+            </button>
+            <div class="dropdown-content">
+                <a href="#laboratorio-ai" class="submenu-item" onclick="navigate('laboratorio-ai')">
+                    <i class="ph ph-flask"></i>
+                    <span>Laboratório AI</span>
+                </a>
+                <a href="#redator-ai" class="submenu-item" onclick="navigate('redator-ai')">
+                    <i class="ph ph-pencil-simple"></i>
+                    <span>Redator IA</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Grupo 3: Arena & Comunidade -->
+        <div class="menu-dropdown">
+            <button class="dropdown-trigger" onclick="toggleDropdown(this)">
+                <div class="trigger-left">
+                    <i class="ph ph-swords"></i>
+                    <span>Arena & Ranking</span>
+                </div>
+                <i class="ph ph-caret-down caret-icon"></i>
+            </button>
+            <div class="dropdown-content">
+                <a href="#arena-duelos" class="submenu-item" onclick="navigate('arena-duelos')">
+                    <i class="ph ph-shield"></i>
+                    <span>Arena de Duelos</span>
+                </a>
+                <a href="#ranking" class="submenu-item" onclick="navigate('ranking')">
+                    <i class="ph ph-trophy"></i>
+                    <span>Ranking</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Grupo 4: Organização & Perfil -->
+        <div class="menu-dropdown">
+            <button class="dropdown-trigger" onclick="toggleDropdown(this)">
+                <div class="trigger-left">
+                    <i class="ph ph-user-gear"></i>
+                    <span>Ajustes & Agenda</span>
+                </div>
+                <i class="ph ph-caret-down caret-icon"></i>
+            </button>
+            <div class="dropdown-content">
+                <a href="#agenda" class="submenu-item" onclick="navigate('agenda')">
+                    <i class="ph ph-calendar"></i>
+                    <span>Agenda</span>
+                </a>
+                <a href="#perfil" class="submenu-item" onclick="navigate('perfil')">
+                    <i class="ph ph-user"></i>
+                    <span>Perfil</span>
+                </a>
+            </div>
         </div>
     </nav>
 </aside>
 ```
 
-### Estilo CSS (Padrão Dark Spotify/Glassmorphism):
+### Estilos CSS para Efeito Dropdown Deslizante:
 ```css
 .uniflow-sidebar {
     width: 260px;
@@ -89,37 +145,126 @@ O menu lateral deve agrupar as antigas abas (Arena, Duelos, etc.) em **4 nichos 
     justify-content: center;
     font-weight: 900;
 }
-.menu-group {
+.sidebar-menu {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    margin-bottom: 20px;
-}
-.group-title {
-    font-size: 11px;
-    text-transform: uppercase;
-    color: #94A3B8;
-    letter-spacing: 1px;
-    font-weight: 600;
-    margin-bottom: 6px;
+    gap: 10px;
 }
 .menu-item {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 10px 16px;
+    justify-content: space-between;
+    padding: 12px 16px;
     color: #94A3B8;
     text-decoration: none;
     border-radius: 12px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+    border: 1px solid transparent;
+}
+.menu-item:hover, .menu-item.active {
+    color: #10B981;
+    background: rgba(16, 185, 129, 0.04);
+    border-color: rgba(16, 185, 129, 0.15);
+}
+.active-dot {
+    width: 6px;
+    height: 6px;
+    background: #10B981;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #10B981;
+}
+
+/* Estilização dos Dropdowns */
+.menu-dropdown {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+.dropdown-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: #94A3B8;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 12px;
+    transition: all 0.25s ease;
+}
+.dropdown-trigger:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.02);
+}
+.trigger-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.caret-icon {
+    font-size: 12px;
+    transition: transform 0.3s ease;
+}
+.menu-dropdown.open .caret-icon {
+    transform: rotate(180deg);
+    color: #10B981;
+}
+.dropdown-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-left: 28px; /* Recuo para alinhar os sub-itens */
+}
+.submenu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    color: #64748B;
+    font-size: 13.5px;
+    text-decoration: none;
+    border-radius: 8px;
     font-weight: 500;
     transition: all 0.2s ease;
 }
-.menu-item:hover, .menu-item.active {
+.submenu-item:hover {
     color: #fff;
-    background: rgba(255, 255, 255, 0.04);
+    background: rgba(255, 255, 255, 0.02);
 }
-.menu-item.active {
-    border-left: 3px solid #10B981;
+```
+
+### Script JavaScript para o Efeito Accordion:
+```javascript
+function toggleDropdown(button) {
+    const dropdown = button.parentElement;
+    const content = button.nextElementSibling;
+    
+    // Fecha outros dropdowns abertos (efeito sanfona simples, opcional)
+    document.querySelectorAll('.menu-dropdown').forEach(item => {
+        if (item !== dropdown && item.classList.contains('open')) {
+            item.classList.remove('open');
+            item.querySelector('.dropdown-content').style.maxHeight = '0px';
+        }
+    });
+
+    // Alterna a classe open no dropdown clicado
+    dropdown.classList.toggle('open');
+
+    if (dropdown.classList.contains('open')) {
+        // Define a altura máxima como a altura total do scroll para uma transição suave
+        content.style.maxHeight = content.scrollHeight + "px";
+    } else {
+        content.style.maxHeight = "0px";
+    }
+}
+```-left: 3px solid #10B981;
 }
 ```
 
